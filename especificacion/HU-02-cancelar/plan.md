@@ -1,13 +1,17 @@
-# Plan técnico · HU-01
+# HU-02 · Cancelar una reserva
 
-## Decisiones
+**Como** estudiante **quiero** cancelar una reserva que hice **para** no ocupar un laboratorio que ya no voy a usar.
 
-- Clase `Reserva` (objeto simple): número, estudiante, laboratorio, inicio y fin.
-- Clase `ServicioReservas` con el método `public Reserva reservar(String estudiante, String laboratorio, LocalDateTime inicio, int horas)`.
-- Las reservas se guardan en una lista en memoria (no hay base de datos en esta versión).
-- Datos inválidos (CA-02, CA-03) lanzan `IllegalArgumentException`; conflictos con el estado del sistema (CA-04, CA-05) lanzan `IllegalStateException`.
-- Constantes `HORA_APERTURA`, `HORA_CIERRE` y `MAX_RESERVAS_POR_ESTUDIANTE` para no repetir números en el código.
+## Criterios de aceptación
 
-## Pruebas
+- **CA-06 · Cancelación a tiempo.** Dado un estudiante que tiene una reserva, cuando la cancela con la anticipación mínima, entonces la reserva se elimina.
+  [NECESITA ACLARACIÓN: ¿con cuánta anticipación mínima se puede cancelar una reserva?]
+  [NECESITA ACLARACIÓN: después de cancelar, ¿qué pasa con el laboratorio y con el límite de reservas del estudiante?]
+- **CA-07 · Cancelación tardía.** Dado un estudiante que tiene una reserva, cuando intenta cancelarla con menos de la anticipación mínima, entonces el sistema rechaza la cancelación con el mensaje «[COMPLETAR]».
+- **CA-08 · Reserva de otra persona.** Dado una reserva hecha por un estudiante, cuando otro estudiante intenta cancelarla, entonces [COMPLETAR].
+  [NECESITA ACLARACIÓN: ¿puede un estudiante cancelar la reserva de otro? ¿Qué mensaje se muestra?]
+- **CA-09 · Reserva inexistente.** Dado un número de reserva que no existe, cuando un estudiante intenta cancelarla, entonces el sistema rechaza la cancelación con el mensaje «[COMPLETAR]».
 
-- Archivo `src/test/java/reservas/ReservarTest.java`, una prueba por criterio (CA-03 tiene dos: antes de las 07:00 y después de las 21:00).
+## Fuera de alcance
+
+- Cambiar la fecha o la hora de una reserva.
